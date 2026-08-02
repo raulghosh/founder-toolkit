@@ -1,0 +1,73 @@
+# GitHub Repository Setup Checklist
+
+Before pushing, create the repo structure locally:
+
+## On GitHub (web)
+1. Create new repo: github.com/yourusername/business-idea-discovery
+   - Description: "Research-driven business idea discovery and validation. Grounded in evidence, not vibes."
+   - Public (so others can use and audit)
+   - Initialize without README (you have one)
+
+## Locally
+
+git clone https://github.com/yourusername/business-idea-discovery
+cd business-idea-discovery
+
+## File structure to push
+
+```
+business-idea-discovery/
+├── README.md                    (provided: README.md)
+├── CONTRIBUTING.md              (provided: CONTRIBUTING.md)
+├── CHANGELOG.md                 (provided: CHANGELOG.md)
+├── LICENSE                      (create: MIT license, simple)
+│
+├── business-idea-discovery/     (the skill directory)
+│   ├── SKILL.md                 (from outputs)
+│   └── references/
+│       ├── sources.md           (from outputs)
+│       └── auditor-prompt.md    (from outputs)
+│
+└── releases/                    (create for .skill files)
+    └── (managed via GitHub Releases UI, not git)
+```
+
+## Steps
+
+1. Copy README.md, CONTRIBUTING.md, CHANGELOG.md to root of repo
+2. Copy business-idea-discovery/ directory (with SKILL.md + references/) to repo root
+3. Create LICENSE file (MIT is ~3 lines + copyright notice). Template:
+   https://choosealicense.com/licenses/mit/
+   Just fill in [year] and [your name]
+4. Add .gitignore if desired:
+   ```
+   .DS_Store
+   __pycache__/
+   *.pyc
+   .idea/
+   venv/
+   ```
+
+5. Push to GitHub:
+   ```
+   git add .
+   git commit -m "Initial commit: business-idea-discovery skill v1.0.0"
+   git push -u origin main
+   ```
+
+## GitHub Releases (web UI, post-push)
+
+1. Go to Releases tab
+2. Create new release: tag v1.0.0
+3. Title: "business-idea-discovery v1.0.0"
+4. Description: paste v1.0.0 section from CHANGELOG.md
+5. Attach files: drag business-idea-discovery.skill into the upload area
+6. Publish
+
+## Result
+
+Users can now:
+- Clone/fork the repo to see SKILL.md and contribute
+- Download business-idea-discovery.skill from Releases to install directly
+
+All set!
